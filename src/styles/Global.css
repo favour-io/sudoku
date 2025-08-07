@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Next-Gen Sudoku App Design System - 2026 Style */
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.75rem;
+
+    /* Light Mode Theme */
+    --primary: 220 13% 18%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Game-specific colors */
+    --game-board: 0 0% 98%;
+    --game-cell: 0 0% 100%;
+    --game-cell-filled: 210 40% 96%;
+    --game-cell-selected: 220 13% 18%;
+    --game-cell-hover: 210 40% 93%;
+    --game-number: 222.2 84% 4.9%;
+    --game-hint: 220 13% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 13% 18%), hsl(220 13% 25%));
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 98%));
+    --gradient-glow: radial-gradient(circle, hsl(220 13% 18% / 0.1), transparent);
+
+    /* Shadows */
+    --shadow-elegant: 0 8px 30px -8px hsl(220 13% 18% / 0.15);
+    --shadow-game: 0 4px 20px -4px hsl(220 13% 18% / 0.1);
+    --shadow-cell: 0 2px 8px -2px hsl(220 13% 18% / 0.05);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Barbie Pink Theme */
+  [data-theme="barbie"] {
+    --primary: 327 73% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 327 25% 90%;
+    --secondary-foreground: 327 73% 25%;
+    --accent: 327 45% 85%;
+    --accent-foreground: 327 73% 25%;
+    --game-cell-selected: 327 73% 45%;
+    --gradient-primary: linear-gradient(135deg, hsl(327 73% 45%), hsl(327 73% 55%));
+    --gradient-surface: linear-gradient(180deg, hsl(327 25% 98%), hsl(327 25% 95%));
+    --shadow-elegant: 0 8px 30px -8px hsl(327 73% 45% / 0.25);
+  }
+
+  /* Gamer Blue Theme */
+  [data-theme="gamer-blue"] {
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 25% 90%;
+    --secondary-foreground: 210 100% 25%;
+    --accent: 210 45% 85%;
+    --accent-foreground: 210 100% 25%;
+    --game-cell-selected: 210 100% 50%;
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%), hsl(210 100% 60%));
+    --gradient-surface: linear-gradient(180deg, hsl(210 25% 98%), hsl(210 25% 95%));
+    --shadow-elegant: 0 8px 30px -8px hsl(210 100% 50% / 0.25);
+  }
+
+  /* Gamer Green Theme */
+  [data-theme="gamer-green"] {
+    --primary: 120 60% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 120 25% 90%;
+    --secondary-foreground: 120 60% 20%;
+    --accent: 120 45% 85%;
+    --accent-foreground: 120 60% 20%;
+    --game-cell-selected: 120 60% 40%;
+    --gradient-primary: linear-gradient(135deg, hsl(120 60% 40%), hsl(120 60% 50%));
+    --gradient-surface: linear-gradient(180deg, hsl(120 25% 98%), hsl(120 25% 95%));
+    --shadow-elegant: 0 8px 30px -8px hsl(120 60% 40% / 0.25);
+  }
+
+  /* Dark Mode Theme */
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Game colors for dark mode */
+    --game-board: 222.2 84% 6%;
+    --game-cell: 217.2 32.6% 12%;
+    --game-cell-filled: 217.2 32.6% 15%;
+    --game-cell-selected: 210 40% 98%;
+    --game-cell-hover: 217.2 32.6% 18%;
+    --game-number: 210 40% 98%;
+    --game-hint: 215 20.2% 65.1%;
+
+    /* Dark gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 40% 98%), hsl(212.7 26.8% 83.9%));
+    --gradient-surface: linear-gradient(180deg, hsl(222.2 84% 6%), hsl(217.2 32.6% 12%));
+    --gradient-glow: radial-gradient(circle, hsl(210 40% 98% / 0.1), transparent);
+
+    /* Dark shadows */
+    --shadow-elegant: 0 8px 30px -8px hsl(0 0% 0% / 0.5);
+    --shadow-game: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-cell: 0 2px 8px -2px hsl(0 0% 0% / 0.2);
+
+    /* Sidebar dark */
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Shadow utilities */
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .shadow-game {
+    box-shadow: var(--shadow-game);
+  }
+  
+  .shadow-cell {
+    box-shadow: var(--shadow-cell);
+  }
+
+  /* Game Board Styles */
+  .sudoku-board {
+    @apply grid grid-cols-9 gap-1 p-4 rounded-xl shadow-game;
+    background: hsl(var(--game-board));
+    transition: all 0.3s ease;
+  }
+
+  .sudoku-cell {
+    @apply aspect-square flex items-center justify-center text-lg font-semibold rounded-lg border transition-all duration-200 cursor-pointer;
+    background: hsl(var(--game-cell));
+    color: hsl(var(--game-number));
+    border-color: hsl(var(--border));
+    box-shadow: var(--shadow-cell);
+  }
+
+  .sudoku-cell:hover {
+    background: hsl(var(--game-cell-hover));
+    transform: scale(1.02);
+  }
+
+  .sudoku-cell.selected {
+    background: hsl(var(--game-cell-selected));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 0 2px hsl(var(--game-cell-selected));
+  }
+
+  .sudoku-cell.filled {
+    background: hsl(var(--game-cell-filled));
+    font-weight: 600;
+  }
+
+  .sudoku-cell.hint {
+    color: hsl(var(--game-hint));
+    font-size: 0.75rem;
+  }
+
+  /* Theme transition animation */
+  .theme-transition {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Cool animations */
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-pulse-success {
+    animation: pulseSuccess 0.6s ease-out;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSuccess {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+}
